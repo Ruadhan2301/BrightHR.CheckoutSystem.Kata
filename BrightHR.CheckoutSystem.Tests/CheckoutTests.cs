@@ -17,9 +17,24 @@ namespace BrightHR.CheckoutSystem.Tests
         }
 
         [Test]
-        public void Test_CanCalculateTotalPrice()
+        public void Test_CanCalculateTotalPrice_SingleProduct()
         {
-            Assert.Pass();
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            var totalPrice = container.CalculateTotalBasePrice();
+            Assert.That(totalPrice, Is.EqualTo(50));
+        }
+
+        [Test]
+        public void Test_CanCalculateTotalPrice_MultipleProducts()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            var totalPrice = container.CalculateTotalBasePrice();
+            Assert.That(totalPrice, Is.EqualTo(100));
         }
 
         [Test]
@@ -30,13 +45,13 @@ namespace BrightHR.CheckoutSystem.Tests
         [Test]
         public void Test_CanAddMultipleDifferentProductsToCheckout()
         {
-            Assert.Pass();
-        }
-
-        [Test]
-        public void Test_CanAddMultipleSameProductsToCheckout()
-        {
-            Assert.Pass();
+            var container = new Container();
+            var productA = new ProductA();
+            var productB = new ProductB();
+            container.AddProduct(productA);
+            container.AddProduct(productB);
+            var totalPrice = container.CalculateTotalBasePrice();
+            Assert.That(totalPrice, Is.EqualTo(80));
         }
 
         [Test]
