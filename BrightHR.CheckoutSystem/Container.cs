@@ -1,4 +1,5 @@
 ﻿using BrightHR.CheckoutSystem.Models;
+using BrightHR.CheckoutSystem.Exceptions;
 
 namespace BrightHR.CheckoutSystem
 {
@@ -15,6 +16,10 @@ namespace BrightHR.CheckoutSystem
             if (product != null)
             {
                 _scannedProducts.Add(product);
+            }
+            else
+            {
+                throw new ProductNotFoundException();
             }
         }
 
@@ -50,6 +55,16 @@ namespace BrightHR.CheckoutSystem
 
         public decimal GetTotalPrice()
         {
+            if(_products.Count == 0)
+            {
+                throw new NoProductsException();
+            }
+
+            if (_scannedProducts.Count == 0)
+            {
+                throw new NoScannedProductsException();
+            }
+
             // Build a list of products and their quantities as a dictionary
             var productQuantities = new Dictionary<Product, int>();
             foreach (var product in _scannedProducts)

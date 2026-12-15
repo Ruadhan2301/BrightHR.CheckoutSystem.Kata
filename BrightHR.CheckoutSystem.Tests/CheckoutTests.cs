@@ -1,6 +1,7 @@
 ﻿using BrightHR.CheckoutSystem.Models;
 using BrightHR.CheckoutSystem.Tests.TestProducts;
 using BrightHR.CheckoutSystem.Tests.TestModifiers;
+using BrightHR.CheckoutSystem.Exceptions;
 
 namespace BrightHR.CheckoutSystem.Tests
 {
@@ -39,8 +40,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var container = new Container();
             var productA = new ProductA();
             container.AddProduct(productA);
-            container.Scan("B");
-            Assert.That(container.GetScannedProducts().Count, Is.EqualTo(0));
+            Assert.Throws<ProductNotFoundException>(() => container.Scan("B"));
         }
 
 
@@ -53,17 +53,6 @@ namespace BrightHR.CheckoutSystem.Tests
             container.Scan("A");
             var scannedProducts = container.GetScannedProducts();
             Assert.That(scannedProducts.Count, Is.EqualTo(1));
-        }
-
-        [Test]
-        public void Test_CanAddProductToCheckout_Nonexistent()
-        {
-            var container = new Container();
-            var product = new ProductA();
-            container.AddProduct(product);
-            container.Scan("B");
-            var scannedProducts = container.GetScannedProducts();
-            Assert.That(scannedProducts.Count, Is.EqualTo(0));
         }
 
         [Test]
@@ -186,7 +175,7 @@ namespace BrightHR.CheckoutSystem.Tests
         public void Test_NoDiscount_SameData()
         {
             var container = new Container();
-            container.PopulateProducts(new List<Product> { new ProductA(), new ProductB()});
+            container.PopulateProducts(new List<Product> { new ProductA(), new ProductB() });
             container.Scan("A");
             container.Scan("A");
             container.Scan("A");
@@ -219,22 +208,20 @@ namespace BrightHR.CheckoutSystem.Tests
             Assert.That(totalPrice, Is.EqualTo(230));
         }
 
-        //Scan products that do and don't exist, apply discounts, and calculate total price
+        //We should see an exception if we attempt to total a checkout with no products scanned.
         [Test]
-        public void Test_CanApplyDiscount_MultipleTypes_SomeNonexistent()
+        public void Test_CanCalculateTotalPrice_NoProducts()
         {
             var container = new Container();
-            container.PopulateProducts(new List<Product> { new ProductA()/*, new ProductB() */}); // B has been disabled.
-            container.AddModifier(new ModifierA());
-            container.AddModifier(new ModifierB());
-            container.Scan("A");
-            container.Scan("A");
-            container.Scan("A");
-            container.Scan("B"); // B has been disabled, so this should not be counted
-            container.Scan("B");
-            // Should be 130 + 0 + 0 = 130
-            var totalPrice = container.GetTotalPrice();
-            Assert.That(totalPrice, Is.EqualTo(130));
+            Assert.Throws<NoProductsException>(() => container.GetTotalPrice());
+        }
+        //We should see an exception if we attempt to total a checkout with no products scanned.
+        [Test]
+        public void Test_CanCalculateTotalPrice_Products_NoScannedProducts()
+        {
+            var container = new Container();
+            container.PopulateProducts(new List<Product> { new ProductA()});
+            Assert.Throws<NoScannedProductsException>(() => container.GetTotalPrice());
         }
     }
 }
