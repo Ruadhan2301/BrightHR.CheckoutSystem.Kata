@@ -1,6 +1,7 @@
 ﻿using BrightHR.CheckoutSystem.Models;
 using BrightHR.CheckoutSystem;
 using BrightHR.CheckoutSystem.Tests.TestProducts;
+using BrightHR.CheckoutSystem.Tests.TestModifiers;
 
 namespace BrightHR.CheckoutSystem.Tests
 {
@@ -22,7 +23,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var container = new Container();
             var productA = new ProductA();
             container.AddProduct(productA);
-            var totalPrice = container.CalculateTotalBasePrice();
+            var totalPrice = container.CalculateTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(50));
         }
 
@@ -33,14 +34,21 @@ namespace BrightHR.CheckoutSystem.Tests
             var productA = new ProductA();
             container.AddProduct(productA);
             container.AddProduct(productA);
-            var totalPrice = container.CalculateTotalBasePrice();
+            var totalPrice = container.CalculateTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(100));
         }
 
         [Test]
-        public void Test_CanApplyDiscount()
+        public void Test_CanApplyDiscount_ModifierA_Min()
         {
-            Assert.Pass();
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddModifier(new ModifierA());
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(130));
         }
         [Test]
         public void Test_CanAddMultipleDifferentProductsToCheckout()
@@ -50,7 +58,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var productB = new ProductB();
             container.AddProduct(productA);
             container.AddProduct(productB);
-            var totalPrice = container.CalculateTotalBasePrice();
+            var totalPrice = container.CalculateTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(80));
         }
 
