@@ -1,5 +1,6 @@
 ﻿using BrightHR.CheckoutSystem.Models;
 using BrightHR.CheckoutSystem;
+using BrightHR.CheckoutSystem.Tests.TestProducts;
 
 namespace BrightHR.CheckoutSystem.Tests
 {
@@ -8,7 +9,11 @@ namespace BrightHR.CheckoutSystem.Tests
         [Test]
         public void Test_CanAddProductToCheckout()
         {
-            Assert.Pass();
+            var container = new Container();
+            var product = new ProductA();
+            container.AddProduct(product);
+            var products = container.GetProducts();
+            Assert.That(products.Count, Is.EqualTo(1));
         }
 
         [Test]
