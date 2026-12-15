@@ -109,10 +109,40 @@ namespace BrightHR.CheckoutSystem.Tests
             Assert.That(totalPrice, Is.EqualTo(80));
         }
 
+        //Testing the case of adding multiple different products and applying a discount to both of them
         [Test]
         public void Test_CanApplyDiscount_MultipleTypes()
         {
-            Assert.Pass();
+            var container = new Container();
+            var productA = new ProductA();
+            var productB = new ProductB();
+            container.AddModifier(new ModifierA());
+            container.AddModifier(new ModifierB());
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productB);
+            container.AddProduct(productB);
+            // Should be 130 + 45 = 175
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(175));
+        }
+
+        //Affirm that the same products with no discounts applied will yield undiscounted prices.
+        [Test]
+        public void Test_NoDiscount_SameData()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            var productB = new ProductB();
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productB);
+            container.AddProduct(productB);
+            // Should be 150 + 60 = 210
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(210));
         }
 
         //Multiple products out of sequence, apply discounts to some, and calculate total price
