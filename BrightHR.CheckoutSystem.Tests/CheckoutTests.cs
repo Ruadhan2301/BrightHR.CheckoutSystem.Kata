@@ -1,5 +1,4 @@
 ﻿using BrightHR.CheckoutSystem.Models;
-using BrightHR.CheckoutSystem;
 using BrightHR.CheckoutSystem.Tests.TestProducts;
 using BrightHR.CheckoutSystem.Tests.TestModifiers;
 
@@ -30,8 +29,8 @@ namespace BrightHR.CheckoutSystem.Tests
             var container = new Container();
             var productA = new ProductA();
             container.AddProduct(productA);
-            var scannedProduct = container.Scan("A");
-            Assert.That(scannedProduct, Is.EqualTo(productA));
+            container.Scan("A");
+            Assert.That(container.GetScannedProducts().First(), Is.EqualTo(productA));
         }
 
         [Test]
@@ -40,8 +39,8 @@ namespace BrightHR.CheckoutSystem.Tests
             var container = new Container();
             var productA = new ProductA();
             container.AddProduct(productA);
-            var scannedProduct = container.Scan("B");
-            Assert.That(scannedProduct, Is.Null);
+            container.Scan("B");
+            Assert.That(container.GetScannedProducts().Count, Is.EqualTo(0));
         }
 
 
@@ -218,6 +217,24 @@ namespace BrightHR.CheckoutSystem.Tests
             // 130 + 30 + 40 + 30 = 230
             var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(230));
+        }
+
+        //Scan products that do and don't exist, apply discounts, and calculate total price
+        [Test]
+        public void Test_CanApplyDiscount_MultipleTypes_SomeNonexistent()
+        {
+            var container = new Container();
+            container.PopulateProducts(new List<Product> { new ProductA()/*, new ProductB() */}); // B has been disabled.
+            container.AddModifier(new ModifierA());
+            container.AddModifier(new ModifierB());
+            container.Scan("A");
+            container.Scan("A");
+            container.Scan("A");
+            container.Scan("B"); // B has been disabled, so this should not be counted
+            container.Scan("B");
+            // Should be 130 + 0 + 0 = 130
+            var totalPrice = container.GetTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(130));
         }
     }
 }

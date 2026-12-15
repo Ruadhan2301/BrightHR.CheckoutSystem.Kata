@@ -9,14 +9,13 @@ namespace BrightHR.CheckoutSystem
 
         private readonly List<Product> _scannedProducts = new List<Product>();
 
-        public Product Scan(string sku)
+        public void Scan(string sku)
         {
             var product = _products.FirstOrDefault(p => p.SKU == sku);
             if (product != null)
             {
                 _scannedProducts.Add(product);
             }
-            return product;
         }
 
         public void PopulateProducts(List<Product> products)
