@@ -7,6 +7,37 @@ namespace BrightHR.CheckoutSystem.Tests
 {
     public class CheckoutTests
     {
+
+        [Test]
+        public void Test_PopulateProducts_MultipleDifferent()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            var productB = new ProductB();
+            container.PopulateProducts(new List<Product> { productA, productB });
+            Assert.That(container.GetProductCount(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void Test_PopulateProducts_MultipleSame()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.PopulateProducts(new List<Product> { productA, productA });
+            Assert.That(container.GetProductCount(), Is.EqualTo(2));
+        }
+
+        [Test]
+        public void Test_ScanProduct()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            var scannedProduct = container.Scan("A");
+            Assert.That(scannedProduct, Is.EqualTo(productA));
+        }
+
+
         [Test]
         public void Test_CanAddProductToCheckout()
         {
@@ -23,7 +54,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var container = new Container();
             var productA = new ProductA();
             container.AddProduct(productA);
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(50));
         }
 
@@ -34,7 +65,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var productA = new ProductA();
             container.AddProduct(productA);
             container.AddProduct(productA);
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(100));
         }
 
@@ -47,7 +78,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productA);
             container.AddProduct(productA);
             container.AddModifier(new ModifierA());
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(130));
         }
 
@@ -60,7 +91,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productA);
             container.AddProduct(productA);
             container.AddModifier(new ModifierA());
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(100));
         }
 
@@ -75,7 +106,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productA);
             container.AddProduct(productA);
             container.AddModifier(new ModifierA());
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(180)); // 4 products with discount applied to 3 of them, 130 + 50 = 180
         }
 
@@ -93,7 +124,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productA);
             container.AddProduct(productA);
             container.AddModifier(new ModifierA());
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(310)); // 7 products with discount applied twice, 130 + 130 + 50 = 310
         }
 
@@ -105,7 +136,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var productB = new ProductB();
             container.AddProduct(productA);
             container.AddProduct(productB);
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(80));
         }
 
@@ -124,7 +155,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productB);
             container.AddProduct(productB);
             // Should be 130 + 45 = 175
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(175));
         }
 
@@ -141,7 +172,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productB);
             container.AddProduct(productB);
             // Should be 150 + 60 = 210
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(210));
         }
 
@@ -166,7 +197,7 @@ namespace BrightHR.CheckoutSystem.Tests
             container.AddProduct(productD);
             // Should be discounted for Product A, and undiscounted for the rest
             // 130 + 30 + 40 + 30 = 230
-            var totalPrice = container.CalculateTotalPrice();
+            var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(230));
         }
     }

@@ -7,6 +7,23 @@ namespace BrightHR.CheckoutSystem
         private readonly List<Product> _products = new List<Product>();
         private readonly List<Modifier> _modifiers = new List<Modifier>();
 
+        private readonly List<Product> _scannedProducts = new List<Product>();
+
+        public Product Scan(string sku)
+        {
+            var product = _products.FirstOrDefault(p => p.SKU == sku);
+            if (product != null)
+            {
+                _scannedProducts.Add(product);
+            }
+            return product;
+        }
+
+        public void PopulateProducts(List<Product> products)
+        {
+            _products.AddRange(products);
+        }
+
         public void AddProduct(Product product)
         {
             _products.Add(product);
@@ -27,11 +44,11 @@ namespace BrightHR.CheckoutSystem
             return _products;
         }
 
-        public decimal CalculateTotalPrice()
+        public decimal GetTotalPrice()
         {
             // Build a list of products and their quantities as a dictionary
             var productQuantities = new Dictionary<Product, int>();
-            foreach (var product in _products)
+            foreach (var product in _scannedProducts)
             {
                 if (productQuantities.ContainsKey(product))
                 {
