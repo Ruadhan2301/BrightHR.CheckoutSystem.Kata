@@ -51,6 +51,52 @@ namespace BrightHR.CheckoutSystem.Tests
             Assert.That(totalPrice, Is.EqualTo(130));
         }
 
+        //Test the functionality with less than the minimum required for the discount to be applied
+        [Test]
+        public void Test_CanApplyDiscount_ModifierA_SubMin()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddModifier(new ModifierA());
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(100));
+        }
+
+        //Test the functionality with more than the minimum required for the discount to be applied
+        [Test]
+        public void Test_CanApplyDiscount_ModifierA_SupMin()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddModifier(new ModifierA());
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(180)); // 4 products with discount applied to 3 of them, 130 + 50 = 180
+        }
+
+        //Test the functionality with multiple iterations of the discount
+        [Test]
+        public void Test_CanApplyDiscount_ModifierA_MultipleIterations()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddProduct(productA);
+            container.AddModifier(new ModifierA());
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(310)); // 7 products with discount applied twice, 130 + 130 + 50 = 310
+        }
+
         [Test]
         public void Test_CanAddMultipleDifferentProductsToCheckout()
         {
