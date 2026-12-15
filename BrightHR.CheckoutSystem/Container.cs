@@ -1,6 +1,6 @@
 ﻿namespace BrightHR.CheckoutSystem
 {
-    public class Class1
+    public sealed class Container
     {
 
     }

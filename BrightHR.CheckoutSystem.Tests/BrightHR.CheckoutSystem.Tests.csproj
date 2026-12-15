@@ -19,5 +19,9 @@
   <ItemGroup>
     <Using Include="NUnit.Framework" />
   </ItemGroup>
+    
+  <ItemGroup>
+	<ProjectReference Include="..\BrightHR.CheckoutSystem\BrightHR.CheckoutSystem.csproj" />
+  </ItemGroup>
 
 </Project>
