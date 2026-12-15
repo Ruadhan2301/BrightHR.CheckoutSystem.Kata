@@ -220,8 +220,26 @@ namespace BrightHR.CheckoutSystem.Tests
         public void Test_CanCalculateTotalPrice_Products_NoScannedProducts()
         {
             var container = new Container();
-            container.PopulateProducts(new List<Product> { new ProductA()});
+            container.PopulateProducts(new List<Product> { new ProductA() });
             Assert.Throws<NoScannedProductsException>(() => container.GetTotalPrice());
+        }
+
+
+        /// More complex discount scenarios:
+        [Test]
+        public void Test_CanApplyStackedDiscounts()
+        {
+            var container = new Container();
+            var modifierC = new ModifierC();
+            container.PopulateProducts(new List<Product> { new ProductA() });
+            container.AddModifier(new ModifierA());
+            container.AddModifier(modifierC);
+            container.Scan("A");
+            container.Scan("A");
+            container.Scan("A");
+            container.Scan("A");
+            var totalPrice = container.GetTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(modifierC.dealPrice));
         }
     }
 }
