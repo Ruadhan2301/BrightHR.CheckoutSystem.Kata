@@ -12,8 +12,13 @@ namespace BrightHR.CheckoutSystem.Models
     public class Modifier
     {
         public string[] sku { get; set; }
-        public ModifierType modifierType { get; set; }
         public int dealQuantity { get; set; }
         public decimal dealPrice { get; set; }
+
+        public virtual decimal CalculateDiscountedValue(int quantity, decimal unitPrice)
+        {
+            // Base implementation does nothing, derived classes will override this method
+            return 0;
+        }
     }
 }

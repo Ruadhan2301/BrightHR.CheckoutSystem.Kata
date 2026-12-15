@@ -93,10 +93,7 @@ namespace BrightHR.CheckoutSystem
                 var applicableModifier = _modifiers.FirstOrDefault(m => m.sku.Contains(product.SKU));
                 if (applicableModifier != null && quantity >= applicableModifier.dealQuantity)
                 {
-                    // Calculate the price with the modifier applied
-                    var fullDeals = quantity / applicableModifier.dealQuantity;
-                    var remainingItems = quantity % applicableModifier.dealQuantity;
-                    totalPrice += fullDeals * applicableModifier.dealPrice + remainingItems * product.Price;
+                    totalPrice += applicableModifier.CalculateDiscountedValue(quantity, product.Price);
                 }
                 else
                 {

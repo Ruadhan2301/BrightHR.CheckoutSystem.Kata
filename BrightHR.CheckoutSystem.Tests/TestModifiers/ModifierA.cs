@@ -5,12 +5,11 @@ using BrightHR.CheckoutSystem.Models;
 
 namespace BrightHR.CheckoutSystem.Tests.TestModifiers
 {
-    internal class ModifierA : Modifier
+    internal class ModifierA : ModifierFixed
     {
         public ModifierA()
         {
             sku = new string[] { "A" };
-            modifierType = ModifierType.FixedDiscount;
             dealQuantity = 3;
             dealPrice = 130;
         }
