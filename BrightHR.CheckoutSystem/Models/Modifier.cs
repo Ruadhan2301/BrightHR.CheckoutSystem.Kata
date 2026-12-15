@@ -9,7 +9,10 @@ namespace BrightHR.CheckoutSystem.Models
     // At this point, my intent would be that we create a list of products through the checkout system,
     //  and then query a list of available modifications that can be applied to those products.
     // The modifications would then be applied to the products, and the final price would be calculated.
-    internal class Modifier
+    public class Modifier
     {
+        public string sku { get; set; }
+        public int dealQuantity { get; set; }
+        public decimal dealPrice { get; set; }
     }
 }
