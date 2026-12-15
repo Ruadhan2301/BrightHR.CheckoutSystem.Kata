@@ -86,6 +86,9 @@ namespace BrightHR.CheckoutSystem
                 var product = kvp.Key;
                 var quantity = kvp.Value;
 
+                //Order the modifiers by dealQuantity in descending order to apply the best deal first
+                _modifiers.Sort((m1, m2) => m2.dealQuantity.CompareTo(m1.dealQuantity));
+
                 // Check if any modifier applies to this product
                 var applicableModifier = _modifiers.FirstOrDefault(m => m.sku == product.SKU);
                 if (applicableModifier != null && quantity >= applicableModifier.dealQuantity)
