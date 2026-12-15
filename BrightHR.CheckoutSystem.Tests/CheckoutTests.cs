@@ -149,14 +149,25 @@ namespace BrightHR.CheckoutSystem.Tests
         [Test]
         public void Test_CanCalculateTotalPrice_MultipleMisorderedProductsWithDiscounts()
         {
-            Assert.Pass();
-        }
-
-        //Extra tests
-        [Test]
-        public void Test_CanRemoveProductFromCheckout()
-        {
-            Assert.Pass();
+            var container = new Container();
+            var productA = new ProductA();
+            var productB = new ProductB();
+            var productC = new ProductC();
+            var productD = new ProductD();
+            container.AddModifier(new ModifierA());
+            container.AddModifier(new ModifierB()); // Discount B is available, but not enough products to trigger it
+            container.AddProduct(productB);
+            container.AddProduct(productA);
+            container.AddProduct(productC);
+            container.AddProduct(productC);
+            container.AddProduct(productA);
+            container.AddProduct(productD);
+            container.AddProduct(productA);
+            container.AddProduct(productD);
+            // Should be discounted for Product A, and undiscounted for the rest
+            // 130 + 30 + 40 + 30 = 230
+            var totalPrice = container.CalculateTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(230));
         }
     }
 }
