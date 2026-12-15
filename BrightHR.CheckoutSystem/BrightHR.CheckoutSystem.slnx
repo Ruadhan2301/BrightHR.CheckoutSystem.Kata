@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../BrightHR.CheckoutSystem.Tests/BrightHR.CheckoutSystem.Tests.csproj" />
+  <Project Path="BrightHR.CheckoutSystem.csproj" />
+</Solution>
