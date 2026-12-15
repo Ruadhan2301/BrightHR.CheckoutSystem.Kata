@@ -50,6 +50,7 @@ namespace BrightHR.CheckoutSystem.Tests
             var totalPrice = container.CalculateTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(130));
         }
+
         [Test]
         public void Test_CanAddMultipleDifferentProductsToCheckout()
         {

@@ -29,11 +29,43 @@ namespace BrightHR.CheckoutSystem
 
         public decimal CalculateTotalPrice()
         {
-            decimal totalPrice = 0;
+            // Build a list of products and their quantities as a dictionary
+            var productQuantities = new Dictionary<Product, int>();
             foreach (var product in _products)
             {
-                totalPrice += product.Price;
+                if (productQuantities.ContainsKey(product))
+                {
+                    productQuantities[product]++;
+                }
+                else
+                {
+                    productQuantities[product] = 1;
+                }
             }
+
+            // Apply modifiers and calculate the total price
+            decimal totalPrice = 0;
+            foreach (var kvp in productQuantities)
+            {
+                var product = kvp.Key;
+                var quantity = kvp.Value;
+
+                // Check if any modifier applies to this product
+                var applicableModifier = _modifiers.FirstOrDefault(m => m.sku == product.SKU);
+                if (applicableModifier != null && quantity >= applicableModifier.dealQuantity)
+                {
+                    // Calculate the price with the modifier applied
+                    var fullDeals = quantity / applicableModifier.dealQuantity;
+                    var remainingItems = quantity % applicableModifier.dealQuantity;
+                    totalPrice += fullDeals * applicableModifier.dealPrice + remainingItems * product.Price;
+                }
+                else
+                {
+                    // No modifier applies, use the regular price
+                    totalPrice += quantity * product.Price;
+                }
+            }
+
             return totalPrice;
         }
 
