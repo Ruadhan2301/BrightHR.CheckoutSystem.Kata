@@ -9,7 +9,8 @@ namespace BrightHR.CheckoutSystem.Tests.TestModifiers
     {
         public ModifierA()
         {
-            sku = "A";
+            sku = new string[] { "A" };
+            modifierType = ModifierType.FixedDiscount;
             dealQuantity = 3;
             dealPrice = 130;
         }

@@ -9,7 +9,8 @@ namespace BrightHR.CheckoutSystem.Tests.TestModifiers
     {
         public ModifierC()
         {
-            sku = "A";
+            sku = new string[] { "A" };
+            modifierType = ModifierType.FixedDiscount;
             dealQuantity = 4;
             dealPrice = 110; // 50 * 4 = 200, so this is a discount of 90
         }

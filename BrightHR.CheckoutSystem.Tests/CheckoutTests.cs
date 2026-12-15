@@ -227,7 +227,7 @@ namespace BrightHR.CheckoutSystem.Tests
 
         /// More complex discount scenarios:
         [Test]
-        public void Test_CanApplyStackedDiscounts()
+        public void Test_CanApplyBetterDiscounts()
         {
             var container = new Container();
             var modifierC = new ModifierC();
@@ -240,6 +240,20 @@ namespace BrightHR.CheckoutSystem.Tests
             container.Scan("A");
             var totalPrice = container.GetTotalPrice();
             Assert.That(totalPrice, Is.EqualTo(modifierC.dealPrice));
+        }
+
+        // Percentage-based discount tests
+        [Test]
+        public void Test_ApplyPercentageDiscount()
+        {
+            var container = new Container();
+            var modifierD = new ModifierD();
+            container.PopulateProducts(new List<Product> { new ProductA() });
+            container.AddModifier(modifierD);
+            container.Scan("A");
+            container.Scan("A");
+            var totalPrice = container.GetTotalPrice();
+            Assert.That(totalPrice, Is.EqualTo(90));
         }
     }
 }

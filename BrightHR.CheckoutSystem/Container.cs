@@ -90,7 +90,7 @@ namespace BrightHR.CheckoutSystem
                 _modifiers.Sort((m1, m2) => m2.dealQuantity.CompareTo(m1.dealQuantity));
 
                 // Check if any modifier applies to this product
-                var applicableModifier = _modifiers.FirstOrDefault(m => m.sku == product.SKU);
+                var applicableModifier = _modifiers.FirstOrDefault(m => m.sku.Contains(product.SKU));
                 if (applicableModifier != null && quantity >= applicableModifier.dealQuantity)
                 {
                     // Calculate the price with the modifier applied
