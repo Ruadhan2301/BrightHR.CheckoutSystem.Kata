@@ -44,6 +44,11 @@ namespace BrightHR.CheckoutSystem
             return _products;
         }
 
+        public List<Product> GetScannedProducts()
+        {
+            return _scannedProducts;
+        }
+
         public decimal GetTotalPrice()
         {
             // Build a list of products and their quantities as a dictionary

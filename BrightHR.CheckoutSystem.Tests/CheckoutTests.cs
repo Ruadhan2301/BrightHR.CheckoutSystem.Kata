@@ -34,6 +34,16 @@ namespace BrightHR.CheckoutSystem.Tests
             Assert.That(scannedProduct, Is.EqualTo(productA));
         }
 
+        [Test]
+        public void Test_ScanProduct_NotFound()
+        {
+            var container = new Container();
+            var productA = new ProductA();
+            container.AddProduct(productA);
+            var scannedProduct = container.Scan("B");
+            Assert.That(scannedProduct, Is.Null);
+        }
+
 
         [Test]
         public void Test_CanAddProductToCheckout()
@@ -42,8 +52,19 @@ namespace BrightHR.CheckoutSystem.Tests
             var product = new ProductA();
             container.AddProduct(product);
             container.Scan("A");
-            var products = container.GetProducts();
-            Assert.That(products.Count, Is.EqualTo(1));
+            var scannedProducts = container.GetScannedProducts();
+            Assert.That(scannedProducts.Count, Is.EqualTo(1));
+        }
+
+        [Test]
+        public void Test_CanAddProductToCheckout_Nonexistent()
+        {
+            var container = new Container();
+            var product = new ProductA();
+            container.AddProduct(product);
+            container.Scan("B");
+            var scannedProducts = container.GetScannedProducts();
+            Assert.That(scannedProducts.Count, Is.EqualTo(0));
         }
 
         [Test]
